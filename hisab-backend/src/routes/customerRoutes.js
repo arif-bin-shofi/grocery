@@ -1,0 +1,15 @@
+import express from "express";
+import {
+  createCustomer,
+  addBakeya,
+  customerReport
+} from "../controllers/customerController.js";
+import { protect } from "../middleware/authMiddleware.js";
+
+const router = express.Router();
+
+router.post("/", protect, createCustomer);
+router.post("/bakeya", protect, addBakeya);
+router.get("/report/:id", protect, customerReport);
+
+export default router;
